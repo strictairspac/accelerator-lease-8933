@@ -5,6 +5,7 @@ from app.domain.contracts import COMMANDS, DEMOS, OTHER_POLICY, POLICY, PROFILE,
 from app.errors import BusinessError
 from app.jsoncodec import integer, object_value
 import platform
+import time
 from app.mutations import operate
 from app.search import live_search
 
@@ -70,6 +71,19 @@ class CatalogService:
         actor.require("audit")
         with self.store.transaction() as db:
             return observability.measurements(db, generation)
+
+    def handover(self, actor, new_generation, old_generation, settle_ms=0):
+        actor.require("audit")
+        new_generation = integer(new_generation, "new_generation", 1)
+        old_generation = integer(old_generation, "old_generation", 1)
+        settle_ms = integer(settle_ms, "settle_ms")
+        if settle_ms > 200:
+            raise BusinessError("settle_ms must be at most 200")
+        if settle_ms:
+            # Wait out late receipts before opening the snapshot; both sides are then read at one instant.
+            time.sleep(settle_ms / 1000)
+        with self.store.transaction() as db:
+            return observability.handover(db, new_generation, old_generation, settle_ms)
 
     def add_feedback(self, actor, payload):
         actor.require("feedback")

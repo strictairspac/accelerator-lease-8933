@@ -19,6 +19,12 @@
 | POST | /v1/operate | command、payload、expected_generation |
 | GET | /v1/audit | after |
 | GET | /v1/measurements | generation |
+| GET | /v1/handover | new、old、可选 settle_ms，同一时点比较两版完工率并给出 leader |
+
+`/v1/measurements` 的比率按完整精度相减后再展示，一次完工回执之差不会被舍入抹平成持平。
+`/v1/handover` 在一次只读事务内同时读取两版：先按 `settle_ms`（0–200，默认 0）等待迟到的完工回执，
+再固定同一快照计算各自 `completed`、`queries`、`completion_rate` 及精确分式，`difference` 非零即分胜负。
+`leader` 取 `new`、`old` 或 `tie`；`completed` 与 `receipts` 只计 `completed` 事件，重复回执按曝光条目在库中只存一条。
 
 变更请求需指定 Idempotency-Key。同账号使用相同键重放内容会读回原结果。换内容须换键。
 输入错误、未授权、版本冲突分别返回 400、401/403、409。错误响应带 error 和 message。

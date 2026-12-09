@@ -30,6 +30,11 @@ def parser():
     responses.add_argument("input")
     metrics = commands.add_parser("measurements", help="Read indicators for a released version")
     metrics.add_argument("generation", type=int)
+    handover = commands.add_parser("handover", help="Compare completion rates and name the leading version")
+    handover.add_argument("new", type=int)
+    handover.add_argument("old", type=int)
+    handover.add_argument("--settle-ms", type=int, default=0,
+                          help="Wait up to 200 ms for late receipts before reading one snapshot")
     changes = commands.add_parser("deltas", help="Page through staged change metadata")
     changes.add_argument("--after", type=int, default=0)
     changes.add_argument("--ceiling", type=int)

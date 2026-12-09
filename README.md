@@ -18,6 +18,7 @@ python3 -m app --actor demo-viewer --role viewer search examples/dirty-query.jso
 python3 -m app operate examples/operation.json --key sample-operation
 python3 -m app --actor demo-viewer --role viewer search examples/after-query.json
 python3 -m app deltas --limit 4
+python3 -m app --role publisher handover 2 1 --settle-ms 50
 python3 -m unittest
 ```
 
@@ -31,6 +32,7 @@ python3 -m unittest
 - 计算完整空档和迁移开销。
 - 按比对的开机时间租赁。
 - 下个作业查询自动改走其他空档。
+- 交班时用 `handover` 在同一时点比较两版完工率，按返回的 `leader`（`new`/`old`/`tie`）锁定领先方。
 
 ## HTTP 服务
 
