@@ -1,0 +1,8 @@
+{
+  "model": "bert-tiny",
+  "compiler": "7.2",
+  "nodes": false,
+  "memory": 40,
+  "earliest": 110,
+  "minutes": 70
+}

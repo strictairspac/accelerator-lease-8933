@@ -1,0 +1,18 @@
+{
+  "command": "book_compute",
+  "expected_generation": 1,
+  "payload": {
+    "receipt": "GP-BOOK-17",
+    "pool": "GP-T1",
+    "version": 1,
+    "job": {
+      "model": "bert-tiny",
+      "compiler": "7.2",
+      "nodes": 2,
+      "memory": 40,
+      "earliest": 110,
+      "minutes": 70
+    },
+    "expected_start": 110
+  }
+}
